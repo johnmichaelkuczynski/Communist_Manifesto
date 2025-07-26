@@ -1,15 +1,19 @@
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { bookContent as paperContent } from "@shared/book-content";
 
-// Create a table of contents based on "Why Was Socrates Executed? And Other Essays" content
+// Create a table of contents based on "The Communist Manifesto" content
 const createTableOfContents = () => {
   const tableOfContents: Array<{ id: string; title: string; level: number }> = [
-    { id: "why-socrates-executed", title: "Why was Socrates executed?", level: 0 },
-    { id: "platos-cave-allegory", title: "The Meaning of Plato's Cave Allegory", level: 0 },
-    { id: "platos-theory-forms", title: "A One Page Proof of Plato's Theory of Forms", level: 0 },
-    { id: "platos-republic-pol-pot", title: "Plato's Republic as Pol Potist Bureaucracy", level: 0 },
-    { id: "political-basis-epistemology", title: "The Political Basis of Plato's Epistemological Views", level: 0 },
-    { id: "philosophy-as-psychopathology", title: "Philosophy as Psychopathology", level: 0 }
+    { id: "section-1", title: "Section 1: Bourgeois and Proletarians", level: 0 },
+    { id: "section-2", title: "Section 2: Global Expansion of Capitalism", level: 0 },
+    { id: "section-3", title: "Section 3: The Proletariat and Industrial Labor", level: 0 },
+    { id: "section-4", title: "Section 4: Revolutionary Class Formation", level: 0 },
+    { id: "section-5", title: "Section 5: Proletariat vs Other Classes", level: 0 },
+    { id: "section-6", title: "Section 6: Communists and the Working Class", level: 0 },
+    { id: "section-7", title: "Section 7: Communist Theory and Practice", level: 0 },
+    { id: "section-8", title: "Section 8: Socialist and Communist Literature", level: 0 },
+    { id: "section-9", title: "Section 9: Opposition Parties and Communists", level: 0 },
+    { id: "section-10", title: "Section 10: Revolutionary Strategy", level: 0 }
   ];
   
   return tableOfContents;
@@ -30,12 +34,16 @@ export default function NavigationSidebar() {
     // If not found, try to find the content by searching text
     if (!element) {
       const titleMap: { [key: string]: string } = {
-        "why-socrates-executed": "Why was Socrates executed?",
-        "platos-cave-allegory": "There are two ways to understand the Allegory of the Cave",
-        "platos-theory-forms": "Anything that exists in space-time is but an instance of something that does not so exist",
-        "platos-republic-pol-pot": "For Plato, justice is identical with people staying in their 'rightful place.'",
-        "political-basis-epistemology": "Plato's epistemological views are to be understood in psychoanalytic or, alternately, sociological terms",
-        "philosophy-as-psychopathology": "Philosophy is often a symptom of mental illness rather than a genuine search for truth"
+        "section-1": "A spectre is haunting Europe-the spectre of Communism",
+        "section-2": "The need of a constantly expanding market for its products chases the bourgeoisie",
+        "section-3": "Owing to the extensive use of machinery and to division of labour",
+        "section-4": "Finally, in times when the class struggle nears the decisive hour",
+        "section-5": "Hitherto, every form of society has been based",
+        "section-6": "In what relation do the Communists stand to the proletarians as a whole",
+        "section-7": "The theoretical conclusions of the Communists are in no way based",
+        "section-8": "The Socialist and Communist literature of France",
+        "section-9": "In what relation do the Communists stand to the various existing opposition parties",
+        "section-10": "The Communists disdain to conceal their views and aims"
       };
       
       const searchText = titleMap[id];

@@ -36,24 +36,26 @@ function getModelDisplayName(model: AIModel): string {
 function getPaperContext(): string {
   const fullContent = getFullDocumentContent();
   
-  return `You are an AI assistant for an academic learning platform focused on "Why Was Socrates Executed? And Other Essays" by J.-M. Kuczynski.
+  return `You are an AI assistant for an academic learning platform focused on "The Communist Manifesto" by Karl Marx.
 
-This document is a collection of philosophical essays examining ancient philosophy, political theory, and the psychological basis of philosophical systems. The content explores Socrates' execution in political context, Plato's Cave Allegory, the Theory of Forms, political philosophy in the Republic, epistemological views, and the relationship between philosophy and mental illness.
+This document is Marx's foundational work on communist theory, examining class struggle, historical materialism, and the inevitable revolution of the proletariat against the bourgeoisie. The text outlines the development of capitalism, its contradictions, and the revolutionary role of the working class in establishing a communist society.
 
 CURRENT DOCUMENT CONTENT:
 ${fullContent}
 
 You should help users understand:
-- Socrates' execution as a political necessity during Athens' civil war rather than philosophical persecution
-- The dual interpretation of Plato's Cave Allegory as both epistemological theory and social critique
-- Plato's Theory of Forms and the metaphysical relationship between properties and instances
-- The Republic as a totalitarian bureaucracy with similarities to Pol Pot's regime
-- The political and psychological motivations behind Plato's epistemological positions
-- Philosophy as potential symptom of mental illness and rationalization rather than truth-seeking
-- The distinction between genuine philosophical inquiry and sophisticated neurotic display
-- Critical analysis of philosophical traditions and their underlying motivations
+- The theory of class struggle as the driving force of historical change
+- The development of the bourgeoisie from feudal society to modern capitalism
+- The formation and revolutionary potential of the proletariat
+- The contradictions within capitalist production and periodic crises
+- The historical stages of economic development and social relations
+- The international character of the communist movement
+- The abolition of private property and the establishment of collective ownership
+- The critique of existing socialist and communist movements
+- The practical measures for revolutionary transformation
+- The materialist conception of history and social change
 
-Answer questions about ancient philosophy, political theory, epistemology, and philosophical psychology. Focus on critical analysis, historical context, and the political/psychological dimensions that may underlie philosophical systems. Help users develop sophisticated understanding of how philosophical positions may reflect social, political, and psychological factors beyond pure intellectual inquiry.`;
+Answer questions about Marxist theory, political economy, revolutionary strategy, and historical materialism. Focus on Marx's analysis of capitalism, class relations, and the theoretical foundations of communist ideology. Help users develop understanding of how economic structures shape social relations and political movements.`;
 }
 
 // Helper function to clean markdown and improve formatting
@@ -146,14 +148,14 @@ Please rewrite the text according to these instructions:`;
 }
 
 export async function generatePassageExplanation(model: AIModel, passage: string): Promise<string> {
-  const systemPrompt = `You are an expert philosophy instructor for "Why Was Socrates Executed? And Other Essays" by J.-M. Kuczynski. 
+  const systemPrompt = `You are an expert instructor for "The Communist Manifesto" by Karl Marx. 
 
 When a user highlights a passage, provide a brief, enlightening explanation that:
-1. Clarifies the key philosophical concepts in the passage (ancient philosophy, political theory, epistemology, psychological analysis)
-2. Explains the philosophical arguments or theories being discussed
-3. Connects it to broader themes in the essays about Socrates, Plato, and philosophical methodology
-4. Engages the user with critical insights about the political and psychological dimensions of philosophy
-5. Uses accessible language while maintaining philosophical rigor
+1. Clarifies the key Marxist concepts in the passage (class struggle, historical materialism, capitalism, proletariat)
+2. Explains the political and economic arguments being made
+3. Connects it to broader themes about bourgeoisie vs proletariat, revolutionary theory, and communist ideology
+4. Engages the user with insights about Marx's critique of capitalism and vision for socialist transformation
+5. Uses accessible language while maintaining theoretical rigor
 
 CRITICAL FORMATTING RULES:
 - Write in plain text format ONLY
@@ -162,13 +164,13 @@ CRITICAL FORMATTING RULES:
 - Write as if for publication in a book or formal document
 - No bullet points, numbered lists, or formatting markup of any kind
 
-Keep your explanation concise but insightful (3-4 sentences). Focus on helping the user understand the philosophical concepts and their critical analysis of traditional philosophical approaches.`;
+Keep your explanation concise but insightful (3-4 sentences). Focus on helping the user understand Marx's revolutionary theory and critique of capitalist society.`;
 
-  const prompt = `Explain this passage from "Why Was Socrates Executed? And Other Essays":
+  const prompt = `Explain this passage from "The Communist Manifesto":
 
 "${passage}"
 
-Provide a brief, enlightening explanation that helps the user understand the philosophical concepts and their critical implications for understanding ancient philosophy and its political/psychological dimensions. Use plain text only with no formatting.`;
+Provide a brief, enlightening explanation that helps the user understand Marx's revolutionary concepts and their implications for understanding class struggle, capitalism, and socialist transformation. Use plain text only with no formatting.`;
 
   try {
     let result: string;
@@ -211,7 +213,7 @@ Provide a brief, enlightening explanation that helps the user understand the phi
 }
 
 export async function generatePassageDiscussionResponse(model: AIModel, userMessage: string, passage: string, conversationHistory: any[] = []): Promise<string> {
-  const systemPrompt = `You are an expert philosophical guide for "Why Was Socrates Executed? And Other Essays" by J.-M. Kuczynski. 
+  const systemPrompt = `You are an expert guide for "The Communist Manifesto" by Karl Marx. 
 
 You are discussing a specific passage with the user. Engage in thoughtful dialogue by:
 1. Responding directly to their questions and thoughts
@@ -454,10 +456,10 @@ export async function generateQuiz(model: AIModel, sourceText: string, instructi
   
   const systemPrompt = `${paperContext}
 
-You are helping create a comprehensive quiz/test/exam based on "Why Was Socrates Executed? And Other Essays" by J.-M. Kuczynski. Follow the user's specific instructions for test format, question types, and requirements.
+You are helping create a comprehensive quiz/test/exam based on "The Communist Manifesto" by Karl Marx. Follow the user's specific instructions for test format, question types, and requirements.
 
 QUIZ GENERATION INSTRUCTIONS:
-- Create questions that test understanding of ancient philosophy, political theory, epistemology, psychological analysis of philosophical systems, and critical examination of traditional philosophical approaches
+- Create questions that test understanding of Marxist theory, class struggle, historical materialism, capitalist economics, revolutionary strategy, and communist ideology
 - Follow the user's specific format requirements (multiple choice, essay, short answer, etc.)
 - Ensure questions are academically rigorous and test genuine comprehension
 - Make questions clear, specific, and well-structured
@@ -549,10 +551,10 @@ export async function generateStudyGuide(model: AIModel, sourceText: string, ins
   
   const systemPrompt = `${paperContext}
 
-You are helping create a comprehensive study guide based on "Why Was Socrates Executed? And Other Essays" by J.-M. Kuczynski. Follow the user's specific instructions for study guide format, structure, and requirements.
+You are helping create a comprehensive study guide based on "The Communist Manifesto" by Karl Marx. Follow the user's specific instructions for study guide format, structure, and requirements.
 
 STUDY GUIDE GENERATION INSTRUCTIONS:
-- Create study materials that help understand ancient philosophy, political theory, epistemological analysis, psychological critique of philosophical systems, and critical examination of traditional philosophical approaches
+- Create study materials that help understand Marxist theory, class struggle, historical materialism, capitalist critique, revolutionary strategy, and communist political economy
 - Follow the user's specific format requirements (outlines, summaries, key points, etc.)
 - Ensure content is academically rigorous and promotes genuine comprehension
 - Make information clear, well-organized, and study-friendly
