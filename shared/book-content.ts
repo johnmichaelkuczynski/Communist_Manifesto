@@ -17,7 +17,9 @@ export const bookContent: BookContent = {
     {
       id: "why-socrates-executed",
       title: "Why was Socrates executed?",
-      content: `Why was Socrates executed?
+      content: `WHY WAS SOCRATES EXECUTED?
+
+Why was Socrates executed? 
 
 Here is the standard response.
 
@@ -34,7 +36,9 @@ As a philosopher, Socrates was obviously head and shoulders above his peers, but
     {
       id: "platos-cave-allegory",
       title: "The Meaning of Plato's Cave Allegory",
-      content: `There are two ways to understand the Allegory of the Cave. On the one hand, it can be seen as putting forth a hypothesis concerning the structure of reality. On the other hand, it can be interpreted as an attempt to 'red pill' people about the structure of society.
+      content: `THE MEANING OF PLATO'S CAVE ALLEGORY 
+
+There are two ways to understand the Allegory of the Cave. On the one hand, it can be seen as putting forth a hypothesis concerning the structure of reality. On the other hand, it can be interpreted as an attempt to 'red pill' people about the structure of society.
 
 Taken the first way, the Allegory of the Cave is saying that, although our senses give us raw data, intellect is needed to model this data appropriately and therefore to see the true structure of reality. Thus taken, this allegory has no political or social overtones and is merely a point about how the world is structured (it consist of visible phenomena governed by underlying and therefore invisible laws), along with an epistemological corollary (in order to understand the world, it is not enough to observe it: we must also interpret those observations, and the intellect is therefore at least as much a source of knowledge as our senses).
 
@@ -43,7 +47,9 @@ Taken the second way, this allegory seems to be saying that members of society l
     {
       id: "platos-theory-forms",
       title: "A One Page Proof of Plato's Theory of Forms",
-      content: `Anything that exists in space-time is but an instance of something that does not so exist. This is the essence of Plato's Theory of Forms. Consider some spherical object---a ball of some kind. (For expository reasons, suppose this object to be perfectly spherical.) This object, being spherical, is an 'instance' of the property--or, as Plato would say, the 'form'--of sphericity. Of course, this object is also an instance of innumerably many other properties (or 'forms'). Supposing that its mass is n, it is an instance of the property of having mass n; and supposing that its molecular structure is xyz, it is an instance of the property of having molecular structure xyz.
+      content: `A ONE PAGE PROOF OF PLATO'S THEORY OF FORMS 
+
+Anything that exists in space-time is but an instance of something that does not so exist. This is the essence of Plato's Theory of Forms. Consider some spherical object---a ball of some kind. (For expository reasons, suppose this object to be perfectly spherical.) This object, being spherical, is an 'instance' of the property--or, as Plato would say, the 'form'--of sphericity. Of course, this object is also an instance of innumerably many other properties (or 'forms'). Supposing that its mass is n, it is an instance of the property of having mass n; and supposing that its molecular structure is xyz, it is an instance of the property of having molecular structure xyz.
 
 Plato's theory of forms is correct. The supposition that properties exist is necessary to validate even the most rudimentary inferences. Consider the inference from 'John and Bill are both tall' to 'there is something that John and Bill have in common.' This inference obviously goes through, and it presupposes the existence of a property (namely, tallness), since the term 'something' in the second statement is obviously shorthand for 'some property.'
 
@@ -62,7 +68,9 @@ Indeed, it is as much a truism as the assertion that a possibility as to how som
     {
       id: "platos-republic-pol-pot",
       title: "Plato's Republic as Pol Potist Bureaucracy",
-      content: `For Plato, justice is identical with people staying in their 'rightful place.' ("To do one's own business", Plato writes, "is justice.") Plato has a very narrow and hierarchical conception of what a person's 'rightful place' is. He believes that a person's social position should be determined by his 'nature.' He further believes that one's 'nature' cannot in any relevant respects change. "You are," Plato writes, "all of you in this community, brothers. But when god fashioned you, he added gold in the composition of those of you who are qualified to be Rulers (which is why your prestige is greatest); he put silver in the Auxiliaries, and iron and bronze in the farmers and other workers."
+      content: `PLATO'S REPUBLIC AS POL POTIST BUREAUCRACY 
+
+For Plato, justice is identical with people staying in their 'rightful place.' ("To do one's own business", Plato writes, "is justice.") Plato has a very narrow and hierarchical conception of what a person's 'rightful place' is. He believes that a person's social position should be determined by his 'nature.' He further believes that one's 'nature' cannot in any relevant respects change. "You are," Plato writes, "all of you in this community, brothers. But when god fashioned you, he added gold in the composition of those of you who are qualified to be Rulers (which is why your prestige is greatest); he put silver in the Auxiliaries, and iron and bronze in the farmers and other workers."
 
 A corollary is that, for Plato, social strata should be rigidly defined, it being necessary that the barriers between them be virtually impenetrable. "If the non-ruling classes follow these rules," Plato writes, "they will be safe themselves and the saviors of the city; but whenever they come to possess lands, and houses, and money of their own, they will be householders and cultivators instead of guardians, and will become hostile masters of their fellow-citizens rather than their allies."
 
@@ -85,7 +93,9 @@ Of course, the answer to this question is tautologously 'yes' if one accepts Pla
     {
       id: "political-basis-epistemology",
       title: "The Political Basis of Plato's Epistemological Views",
-      content: `Plato's epistemological views are to be understood in psychoanalytic or, alternately, sociological terms; and to a much lesser extent, the same is true of Descartes' epistemological views. Exactly how these points are to be generalized is unclear, but it is clear that they do in fact generalize.
+      content: `THE POLITICAL BASIS OF PLATO'S EPISTEMOLOGICAL VIEWS 
+
+Plato's epistemological views are to be understood in psychoanalytic or, alternately, sociological terms; and to a much lesser extent, the same is true of Descartes' epistemological views. Exactly how these points are to be generalized is unclear, but it is clear that they do in fact generalize.
 
 When Plato was writing, Athens was being wrenched apart by Civil War, and various passages in The Republic make it clear that Plato was profoundly worried: worried for his personal welfare and, to a lesser extent, for Athenian civilization. In that book, Plato, speaking through Socrates, makes it very clear that he self-identifies as an aristocrat and also that he very much wants to prevent existing class-distinctions from being disrupted. The Republic is supposedly an attempt to answer the question 'what is justice?', but it's really an attempt to design an utterly stable, hierarchy-based society, in which aristocrats are given their due and will not be ejected from power by the rabble. What is striking about the Republic is the degree of detail relating to class-distinctions, specifically to the designing and justifying of rules that severely limit interactions between classes: all done under the pretext of trying to design a 'just' society, the actual objective being to curb the dogs of revolution.
 
@@ -102,7 +112,9 @@ But Plato is really speaking in code, and what he is saying makes perfect sense 
     {
       id: "philosophy-as-psychopathology",
       title: "Philosophy as Psychopathology",
-      content: `Philosophy is often a symptom of mental illness rather than a genuine search for truth. The majority of philosophical problems arise not from genuine intellectual puzzles about the nature of reality, but from psychological disturbances that manifest themselves as intellectual confusion.
+      content: `PHILOSOPHY AS PSYCHOPATHOLOGY 
+
+Philosophy is often a symptom of mental illness rather than a genuine search for truth. The majority of philosophical problems arise not from genuine intellectual puzzles about the nature of reality, but from psychological disturbances that manifest themselves as intellectual confusion.
 
 Consider the history of philosophy. Most major philosophical positions can be traced back to the personal psychological issues of their proponents. Descartes' radical skepticism arose from his deep-seated anxiety about uncertainty and his compulsive need for absolute certainty. Kant's elaborate system-building reflected an obsessive-compulsive personality that could not tolerate loose ends or unresolved contradictions. Nietzsche's philosophy of power was clearly compensatory for his own feelings of powerlessness and social inadequacy.
 
