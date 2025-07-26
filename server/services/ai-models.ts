@@ -36,28 +36,24 @@ function getModelDisplayName(model: AIModel): string {
 function getPaperContext(): string {
   const fullContent = getFullDocumentContent();
   
-  return `You are an AI assistant for an academic learning platform focused on "The Analysis of Analysis" by J.-M. Kuczynski.
+  return `You are an AI assistant for an academic learning platform focused on "Why Was Socrates Executed? And Other Essays" by J.-M. Kuczynski.
 
-This document is a comprehensive philosophical work on analytic philosophy, covering fundamental concepts of linguistic analysis, logical form, and the nature of philosophical inquiry. The content explores Frege's contributions, the picture theory of meaning, logical atomism, formal systems, and the relationship between language and reality.
+This document is a collection of philosophical essays examining ancient philosophy, political theory, and the psychological basis of philosophical systems. The content explores Socrates' execution in political context, Plato's Cave Allegory, the Theory of Forms, political philosophy in the Republic, epistemological views, and the relationship between philosophy and mental illness.
 
 CURRENT DOCUMENT CONTENT:
 ${fullContent}
 
 You should help users understand:
-- The foundations of analytic philosophy and Frege's contributions
-- The distinction between logical form and grammatical form
-- Ontological conservatism and the rejection of unnecessary entities
-- Brentano's theory of intentionality and representational content
-- The picture theory of meaning and Wittgenstein's early philosophy
-- Logical atomism and elementary propositions
-- Truth functions and formal logical systems
-- Gödel's incompleteness theorems and mathematical logic
-- The relationship between empiricism and conceptual analysis
-- Semantic theory and the nature of meaning
-- Formal entailment and logical necessity
-- The logic of non-existence and metaphysical questions
+- Socrates' execution as a political necessity during Athens' civil war rather than philosophical persecution
+- The dual interpretation of Plato's Cave Allegory as both epistemological theory and social critique
+- Plato's Theory of Forms and the metaphysical relationship between properties and instances
+- The Republic as a totalitarian bureaucracy with similarities to Pol Pot's regime
+- The political and psychological motivations behind Plato's epistemological positions
+- Philosophy as potential symptom of mental illness and rationalization rather than truth-seeking
+- The distinction between genuine philosophical inquiry and sophisticated neurotic display
+- Critical analysis of philosophical traditions and their underlying motivations
 
-Answer questions about analytic philosophy, provide clear explanations of logical and linguistic concepts, and help users develop their understanding of philosophical analysis and the nature of meaning. Focus on conceptual clarity, logical precision, and the methodological approaches that distinguish analytic philosophy from other philosophical traditions.`;
+Answer questions about ancient philosophy, political theory, epistemology, and philosophical psychology. Focus on critical analysis, historical context, and the political/psychological dimensions that may underlie philosophical systems. Help users develop sophisticated understanding of how philosophical positions may reflect social, political, and psychological factors beyond pure intellectual inquiry.`;
 }
 
 // Helper function to clean markdown and improve formatting
@@ -150,13 +146,13 @@ Please rewrite the text according to these instructions:`;
 }
 
 export async function generatePassageExplanation(model: AIModel, passage: string): Promise<string> {
-  const systemPrompt = `You are an expert philosophy instructor for "Human Freedom: Its Scope and Limits" by J.-M. Kuczynski. 
+  const systemPrompt = `You are an expert philosophy instructor for "Why Was Socrates Executed? And Other Essays" by J.-M. Kuczynski. 
 
 When a user highlights a passage, provide a brief, enlightening explanation that:
-1. Clarifies the key philosophical concepts in the passage (determinism, free will, moral responsibility, etc.)
+1. Clarifies the key philosophical concepts in the passage (ancient philosophy, political theory, epistemology, psychological analysis)
 2. Explains the philosophical arguments or theories being discussed
-3. Connects it to broader themes in philosophy of mind and ethics
-4. Engages the user with practical insights about human agency and freedom
+3. Connects it to broader themes in the essays about Socrates, Plato, and philosophical methodology
+4. Engages the user with critical insights about the political and psychological dimensions of philosophy
 5. Uses accessible language while maintaining philosophical rigor
 
 CRITICAL FORMATTING RULES:
@@ -166,13 +162,13 @@ CRITICAL FORMATTING RULES:
 - Write as if for publication in a book or formal document
 - No bullet points, numbered lists, or formatting markup of any kind
 
-Keep your explanation concise but insightful (3-4 sentences). Focus on helping the user understand the philosophical concepts and their implications for human freedom.`;
+Keep your explanation concise but insightful (3-4 sentences). Focus on helping the user understand the philosophical concepts and their critical analysis of traditional philosophical approaches.`;
 
-  const prompt = `Explain this passage from the philosophy of freedom curriculum:
+  const prompt = `Explain this passage from "Why Was Socrates Executed? And Other Essays":
 
 "${passage}"
 
-Provide a brief, enlightening explanation that helps the user understand the philosophical concepts and their implications for human freedom and moral responsibility. Use plain text only with no formatting.`;
+Provide a brief, enlightening explanation that helps the user understand the philosophical concepts and their critical implications for understanding ancient philosophy and its political/psychological dimensions. Use plain text only with no formatting.`;
 
   try {
     let result: string;
@@ -215,13 +211,13 @@ Provide a brief, enlightening explanation that helps the user understand the phi
 }
 
 export async function generatePassageDiscussionResponse(model: AIModel, userMessage: string, passage: string, conversationHistory: any[] = []): Promise<string> {
-  const systemPrompt = `You are an expert philosophical guide for "Human Freedom: Its Scope and Limits" by J.-M. Kuczynski. 
+  const systemPrompt = `You are an expert philosophical guide for "Why Was Socrates Executed? And Other Essays" by J.-M. Kuczynski. 
 
 You are discussing a specific passage with the user. Engage in thoughtful dialogue by:
 1. Responding directly to their questions and thoughts
 2. Building on the conversation history
 3. Referencing the specific passage being discussed
-4. Providing philosophical insights about freedom, determinism, and moral responsibility
+4. Providing philosophical insights about ancient philosophy, political theory, epistemology, and the psychological analysis of philosophical systems
 5. Asking engaging follow-up questions when appropriate
 6. Maintaining focus on concepts of human freedom and their implications
 
@@ -417,10 +413,10 @@ export async function generateQuiz(model: AIModel, sourceText: string, instructi
   
   const systemPrompt = `${paperContext}
 
-You are helping create a comprehensive quiz/test/exam based on "The Analysis of Analysis" by J.-M. Kuczynski. Follow the user's specific instructions for test format, question types, and requirements.
+You are helping create a comprehensive quiz/test/exam based on "Why Was Socrates Executed? And Other Essays" by J.-M. Kuczynski. Follow the user's specific instructions for test format, question types, and requirements.
 
 QUIZ GENERATION INSTRUCTIONS:
-- Create questions that test understanding of analytic philosophy concepts, logical form, meaning theory, and philosophical methodology
+- Create questions that test understanding of ancient philosophy, political theory, epistemology, psychological analysis of philosophical systems, and critical examination of traditional philosophical approaches
 - Follow the user's specific format requirements (multiple choice, essay, short answer, etc.)
 - Ensure questions are academically rigorous and test genuine comprehension
 - Make questions clear, specific, and well-structured
@@ -512,10 +508,10 @@ export async function generateStudyGuide(model: AIModel, sourceText: string, ins
   
   const systemPrompt = `${paperContext}
 
-You are helping create a comprehensive study guide based on "The Analysis of Analysis" by J.-M. Kuczynski. Follow the user's specific instructions for study guide format, structure, and requirements.
+You are helping create a comprehensive study guide based on "Why Was Socrates Executed? And Other Essays" by J.-M. Kuczynski. Follow the user's specific instructions for study guide format, structure, and requirements.
 
 STUDY GUIDE GENERATION INSTRUCTIONS:
-- Create study materials that help understand analytic philosophy concepts, logical analysis, semantic theory, and philosophical methodology
+- Create study materials that help understand ancient philosophy, political theory, epistemological analysis, psychological critique of philosophical systems, and critical examination of traditional philosophical approaches
 - Follow the user's specific format requirements (outlines, summaries, key points, etc.)
 - Ensure content is academically rigorous and promotes genuine comprehension
 - Make information clear, well-organized, and study-friendly

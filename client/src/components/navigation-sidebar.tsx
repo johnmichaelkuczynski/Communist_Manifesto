@@ -1,43 +1,15 @@
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { bookContent as paperContent } from "@shared/book-content";
 
-// Create a table of contents based on "The Analysis of Analysis" content
+// Create a table of contents based on "Why Was Socrates Executed? And Other Essays" content
 const createTableOfContents = () => {
   const tableOfContents: Array<{ id: string; title: string; level: number }> = [
-    // Introduction to Analytic Philosophy
-    { id: "section-1", title: "Philosophy as Categorical Analysis", level: 0 },
-    { id: "section-2", title: "Frege's Logical Form Principle", level: 0 },
-    { id: "section-3", title: "Grammatical vs. Logical Structure", level: 0 },
-    { id: "section-4", title: "Ontological Conservatism", level: 0 },
-    
-    // Intentionality and Representation
-    { id: "section-5", title: "Brentano and Intentionality", level: 0 },
-    { id: "section-6", title: "Epistemological Problems", level: 0 },
-    { id: "section-7", title: "Propositions vs. Sentences", level: 0 },
-    { id: "section-8", title: "The Picture Theory", level: 0 },
-    
-    // Language and Meaning
-    { id: "section-9", title: "Wittgenstein's Early Philosophy", level: 0 },
-    { id: "section-10", title: "Logical Atomism", level: 0 },
-    { id: "section-11", title: "Elementary Propositions", level: 0 },
-    { id: "section-12", title: "Truth Functions", level: 0 },
-    
-    // Formal Logic and Mathematics
-    { id: "section-13", title: "Formal Systems", level: 0 },
-    { id: "section-14", title: "Consistency and Completeness", level: 0 },
-    { id: "section-15", title: "Gödel's Theorems", level: 0 },
-    { id: "section-16", title: "Mathematical Logic", level: 0 },
-    
-    // Advanced Topics
-    { id: "section-17", title: "Semantic Theory", level: 0 },
-    { id: "section-18", title: "Empiricism and Pictures", level: 0 },
-    { id: "section-19", title: "Formal Entailment", level: 0 },
-    { id: "section-20", title: "Geometric Axioms", level: 0 },
-    
-    // Metaphysical Questions
-    { id: "section-21", title: "Logic of Non-existence", level: 0 },
-    { id: "section-22", title: "Religion and Morality", level: 0 },
-    { id: "section-23", title: "Geometry and Space", level: 0 }
+    { id: "why-socrates-executed", title: "Why was Socrates executed?", level: 0 },
+    { id: "platos-cave-allegory", title: "The Meaning of Plato's Cave Allegory", level: 0 },
+    { id: "platos-theory-forms", title: "A One Page Proof of Plato's Theory of Forms", level: 0 },
+    { id: "platos-republic-pol-pot", title: "Plato's Republic as Pol Potist Bureaucracy", level: 0 },
+    { id: "political-basis-epistemology", title: "The Political Basis of Plato's Epistemological Views", level: 0 },
+    { id: "philosophy-as-psychopathology", title: "Philosophy as Psychopathology", level: 0 }
   ];
   
   return tableOfContents;
@@ -58,29 +30,12 @@ export default function NavigationSidebar() {
     // If not found, try to find the content by searching text
     if (!element) {
       const titleMap: { [key: string]: string } = {
-        "section-1": "Philosophy as the analysis of the categories in terms of which understand the world",
-        "section-2": "(FL) When people have an obviously correct belief that seems to have an absurd consequence",
-        "section-3": "What all this shows is that \"someone\" isn't in the same category as \"John\" and \"Ethel.\"",
-        "section-4": "As a general rule, analytic philosophers do not try to solve philosophical problems by \"ontologizing\"",
-        "section-5": "Your visual perception of yesterday, unlike your visual perception of today, encoded a true existence-claim",
-        "section-6": "Here's an example from epistemology. You couldn't see the book in front of you",
-        "section-7": "Even though Frege's work inspired many to identify philosophy with sentence-analysis",
-        "section-8": "According to the picture-theory, to understand a proposition is to know what would be the case",
-        "section-9": "The TLP holds that there is a class of propositions-elementary propositions",
-        "section-10": "According to the TLP, every proposition that isn't elementary is a truth-function",
-        "section-11": "Consider the sentence-type: \"x is red.\" Obviously, depending on the value assigned to \"x,\"",
-        "section-12": "But the truth-functional analysis of logical connectives doesn't give us the whole story",
-        "section-13": "Let's consider what it is for a statement to be formally valid",
-        "section-14": "But what does it mean to say that a formal system is consistent or complete?",
-        "section-15": "In 1931, Kurt Gödel proved that any formal system capable of expressing arithmetic",
-        "section-16": "The fact that D1 is a picture of a smiling person may obviously make it easier",
-        "section-17": "L. The fact that D1 is a picture of a smiling person may obviously make it easier for people",
-        "section-18": "But there couldn't possibly be any strictly perceptual way of knowing that those conversions",
-        "section-19": "One of the main contentions of the TLP is that all entailment is formal entailment",
-        "section-20": "(HA98) If x's length is one unit, and y's length is 2 units, then there is no length L",
-        "section-21": "Are inferences concerning the non-existent (e.g., \"if Zeus is tall, then at least one god is tall\")",
-        "section-22": "What is the relationship between religion and morality? Can there be valid moral codes",
-        "section-23": "In (1)-(5), the words \"line\" and 'space' are functioning as variables, not as constants"
+        "why-socrates-executed": "Why was Socrates executed?",
+        "platos-cave-allegory": "There are two ways to understand the Allegory of the Cave",
+        "platos-theory-forms": "Anything that exists in space-time is but an instance of something that does not so exist",
+        "platos-republic-pol-pot": "For Plato, justice is identical with people staying in their 'rightful place.'",
+        "political-basis-epistemology": "Plato's epistemological views are to be understood in psychoanalytic or, alternately, sociological terms",
+        "philosophy-as-psychopathology": "Philosophy is often a symptom of mental illness rather than a genuine search for truth"
       };
       
       const searchText = titleMap[id];
