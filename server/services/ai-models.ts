@@ -284,6 +284,47 @@ Respond thoughtfully to continue our discussion about this passage on human free
   }
 }
 
+export async function generatePodcastAIResponse(model: AIModel, prompt: string, systemPrompt: string): Promise<string> {
+  try {
+    let result: string;
+    switch (model) {
+      case "openai":
+        result = await generateOpenAIResponse(prompt, systemPrompt, true); // isPodcast = true
+        break;
+      case "anthropic":
+        result = await generateAnthropicResponse(prompt, systemPrompt, true); // isPodcast = true
+        break;
+      case "perplexity":
+        result = await generatePerplexityResponse(prompt, systemPrompt, true); // isPodcast = true
+        break;
+      case "deepseek":
+        result = await generateDeepSeekResponse(prompt, systemPrompt, true); // isPodcast = true
+        break;
+      default:
+        throw new Error(`Unsupported AI model: ${model}`);
+    }
+    
+    // Clean the result to remove any markdown formatting
+    return cleanRewriteText(result);
+  } catch (error) {
+    const modelName = getModelDisplayName(model);
+    console.error(`Error generating podcast response with ${modelName}:`, error);
+    
+    // If current model fails, try OpenAI as fallback
+    if (model !== "openai") {
+      console.log(`Attempting fallback to OpenAI due to ${modelName} failure`);
+      try {
+        const fallbackResult = await generateOpenAIResponse(prompt, systemPrompt, true);
+        return cleanRewriteText(fallbackResult);
+      } catch (fallbackError) {
+        console.error("OpenAI fallback also failed:", fallbackError);
+      }
+    }
+    
+    throw new Error(`Failed to generate podcast response using ${modelName}: ${error instanceof Error ? error.message : String(error)}`);
+  }
+}
+
 export async function generateAIResponse(model: AIModel, prompt: string, isInstruction: boolean = false, chatHistory: ChatMessage[] = []): Promise<string> {
   const paperContext = getPaperContext();
   
@@ -353,7 +394,7 @@ CRITICAL FORMATTING RULES:
   }
 }
 
-async function generateOpenAIResponse(prompt: string, systemPrompt: string): Promise<string> {
+async function generateOpenAIResponse(prompt: string, systemPrompt: string, isPodcast: boolean = false): Promise<string> {
   // the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
   const response = await openai.chat.completions.create({
     model: "gpt-4o",
@@ -361,27 +402,27 @@ async function generateOpenAIResponse(prompt: string, systemPrompt: string): Pro
       { role: "system", content: systemPrompt },
       { role: "user", content: prompt }
     ],
-    max_tokens: 500, // Drastically reduced for ultra-fast test generation
-    temperature: 0.1, // Minimal temperature for fastest, most focused responses
+    max_tokens: isPodcast ? 2000 : 500, // Higher token limit for podcasts to avoid cutoffs
+    temperature: isPodcast ? 0.7 : 0.1, // More creativity for podcasts, focused for other tasks
   });
 
   return response.choices[0].message.content || "I apologize, but I couldn't generate a response.";
 }
 
-async function generateAnthropicResponse(prompt: string, systemPrompt: string): Promise<string> {
+async function generateAnthropicResponse(prompt: string, systemPrompt: string, isPodcast: boolean = false): Promise<string> {
   const response = await anthropic.messages.create({
     // "claude-sonnet-4-20250514"
     model: DEFAULT_ANTHROPIC_MODEL,
     system: systemPrompt,
     messages: [{ role: "user", content: prompt }],
-    max_tokens: 500, // Reduced for ultra-fast generation
+    max_tokens: isPodcast ? 2000 : 500, // Higher token limit for podcasts to avoid cutoffs
   });
 
   const textContent = response.content[0];
   return (textContent.type === 'text' ? textContent.text : "I apologize, but I couldn't generate a response.");
 }
 
-async function generatePerplexityResponse(prompt: string, systemPrompt: string): Promise<string> {
+async function generatePerplexityResponse(prompt: string, systemPrompt: string, isPodcast: boolean = false): Promise<string> {
   const response = await fetch("https://api.perplexity.ai/chat/completions", {
     method: "POST",
     headers: {
@@ -394,8 +435,8 @@ async function generatePerplexityResponse(prompt: string, systemPrompt: string):
         { role: "system", content: systemPrompt },
         { role: "user", content: prompt }
       ],
-      max_tokens: 500, // Reduced for ultra-fast responses  
-      temperature: 0.1, // Minimal temperature for fastest generation
+      max_tokens: isPodcast ? 2000 : 500, // Higher token limit for podcasts to avoid cutoffs
+      temperature: isPodcast ? 0.7 : 0.1, // More creativity for podcasts, focused for other tasks
       stream: false,
     }),
   });
@@ -719,9 +760,9 @@ This answer key is MANDATORY for proper grading functionality.`;
   }
 }
 
-async function generateDeepSeekResponse(prompt: string, systemPrompt: string): Promise<string> {
+async function generateDeepSeekResponse(prompt: string, systemPrompt: string, isPodcast: boolean = false): Promise<string> {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 10000); // Reduced to 10 second timeout for faster response
+  const timeoutId = setTimeout(() => controller.abort(), isPodcast ? 30000 : 10000); // Longer timeout for podcasts
   
   try {
     const response = await fetch("https://api.deepseek.com/v1/chat/completions", {
@@ -736,8 +777,8 @@ async function generateDeepSeekResponse(prompt: string, systemPrompt: string): P
           { role: "system", content: systemPrompt },
           { role: "user", content: prompt }
         ],
-        max_tokens: 500, // Reduced for ultra-fast generation
-        temperature: 0.1, // Minimal temperature for fastest responses
+        max_tokens: isPodcast ? 2000 : 500, // Higher token limit for podcasts to avoid cutoffs
+        temperature: isPodcast ? 0.7 : 0.1, // More creativity for podcasts, focused for other tasks
         stream: false,
       }),
       signal: controller.signal

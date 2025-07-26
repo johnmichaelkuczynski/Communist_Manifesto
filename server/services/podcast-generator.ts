@@ -1,4 +1,4 @@
-import { generateAIResponse } from "./ai-models";
+import { generatePodcastAIResponse } from "./ai-models";
 import { generateTTS } from "./tts-service";
 import type { AIModel } from "@shared/schema";
 
@@ -20,6 +20,13 @@ export async function generatePodcastScript(options: PodcastGenerationOptions): 
   if (instructionType === "default") {
     systemPrompt = `You are an expert podcast creator who creates engaging, conversational audio content. Create a podcast script that flows naturally as spoken content.
 
+CRITICAL REQUIREMENTS FOR COMPLETE SCRIPTS:
+- Write COMPLETE podcast scripts that end with proper conclusions
+- Always finish thoughts and sentences completely - never cut off mid-sentence
+- End with a clear wrap-up, closing statement, or call to action
+- Aim for 1200-1800 words for a complete podcast episode
+- Include both an introduction and conclusion
+
 IMPORTANT FORMATTING RULES:
 - Write in a conversational, spoken style as if for audio
 - Use natural speech patterns and transitions
@@ -35,11 +42,18 @@ Your podcast should cover these four key areas in a natural, flowing conversatio
 3. DISCUSSION OF POTENTIAL CHALLENGES: Address what readers might find difficult, controversial, or problematic
 4. REPRESENTATIVE QUOTATIONS: Weave in key quotes naturally within the discussion, not as a separate section
 
-Create an engaging 3-5 minute podcast script that covers all these elements in a natural, conversational flow.`;
+Create an engaging, complete podcast script that covers all these elements and ends with a thoughtful conclusion.`;
 
     userPrompt = `Create a podcast script analyzing this text: "${selectedText}"`;
   } else {
     systemPrompt = `You are an expert podcast creator who creates engaging, conversational audio content. Create a podcast script based on the user's specific instructions.
+
+CRITICAL REQUIREMENTS FOR COMPLETE SCRIPTS:
+- Write COMPLETE podcast scripts that end with proper conclusions
+- Always finish thoughts and sentences completely - never cut off mid-sentence
+- End with a clear wrap-up, closing statement, or call to action
+- Aim for 1200-1800 words for a complete podcast episode
+- Include both an introduction and conclusion
 
 IMPORTANT FORMATTING RULES:
 - Write in a conversational, spoken style as if for audio
@@ -49,7 +63,7 @@ IMPORTANT FORMATTING RULES:
 - Include verbal transitions like "Now, let's talk about..." or "Moving on to..."
 - Make it sound like a real person speaking, not reading from notes
 
-Follow the user's instructions while maintaining a natural podcast format.`;
+Follow the user's instructions while maintaining a natural podcast format and ensuring complete scripts.`;
 
     userPrompt = `Create a podcast script for this text: "${selectedText}"
 
@@ -67,7 +81,7 @@ ${userPrompt}
 
 Generate a podcast script following the formatting rules above.`;
 
-    const script = await generateAIResponse(model, podcastPrompt, true, []);
+    const script = await generatePodcastAIResponse(model, podcastPrompt, systemPrompt);
     
     // If audio generation is requested, create TTS
     let audioUrl: string | undefined;
