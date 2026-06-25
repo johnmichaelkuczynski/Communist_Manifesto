@@ -39,6 +39,10 @@ app.use((req, res, next) => {
 });
 
 (async () => {
+  const keyNames = ["OPENAI_API_KEY", "ANTHROPIC_API_KEY", "ASSEMBLYAI_API_KEY", "DEEPSEEK_API_KEY", "GLADIA_API_KEY"];
+  const keyStatus = keyNames.map(k => `${k}: ${process.env[k] ? "✓ set" : "✗ missing"}`);
+  log("API Keys status:\n  " + keyStatus.join("\n  "));
+
   const server = await registerRoutes(app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
